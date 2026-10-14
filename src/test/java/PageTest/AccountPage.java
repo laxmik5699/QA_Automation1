@@ -1,8 +1,12 @@
-package Pages;
+package PageTest;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class AccountPage {
 
@@ -84,4 +88,76 @@ public class AccountPage {
     public boolean isAccountDeleted() {
         return driver.findElement(accountDeleted).isDisplayed();
     }
+
+    public static class HomePage {
+        WebDriver driver;
+
+        // Locators
+        By signupLogin = By.xpath("//a[contains(text(),'Signup / Login')]");
+        By loggedInUser = By.xpath("//a[contains(text(),'Logged in as')]");
+        By deleteAccount = By.xpath("//a[contains(text(),'Delete Account')]");
+        By testCasesButton = By.xpath("//a[contains(text(),'Test Cases')]");
+        By homePage = By.xpath("//h2[normalize-space()='Category']");
+        By productsButton = By.xpath("//a[@href='/products']");
+    //
+    //
+    //    // Verify Home Page
+        public boolean isHomePageVisible() {
+            return driver.findElement(homePage).isDisplayed();
+        }
+
+        //Constructor
+        public HomePage(WebDriver driver) {
+            this.driver = driver;
+        }
+
+
+        // Click SignUp
+        public void clickSignupLogin() {
+            driver.findElement(signupLogin).click();
+        }
+
+        // Click LoggedIn
+        public boolean isLoggedIn() {
+            return driver.findElement(loggedInUser).isDisplayed();
+        }
+
+        // Click Delete Account
+        public void deleteAccount() {
+            driver.findElement(deleteAccount).click();
+        }
+
+        // Click Test Cases
+        public void clickTestCases() {
+            driver.findElement(testCasesButton).click();
+        }
+
+        // Click Products
+        public void clickProducts() {
+            driver.findElement(productsButton).click();
+        }
+    }
+
+    public static class TestCasesPage7 {
+
+            WebDriver driver;
+            WebDriverWait wait;
+
+            // Test Cases page heading
+            By testCasesHeading = By.xpath("//b[contains(text(),'Test Cases')]");
+
+            public TestCasesPage7(WebDriver driver) {
+                this.driver = driver;
+
+                this.wait = new WebDriverWait(
+                        driver, Duration.ofSeconds(10)
+                );
+            }
+            // Verify Test Cases page
+            public boolean isTestCasesPageDisplayed() {
+                return wait.until(
+                        ExpectedConditions.visibilityOfElementLocated(testCasesHeading)
+                ).isDisplayed();
+            }
+        }
 }

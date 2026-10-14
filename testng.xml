@@ -13,6 +13,7 @@
             <class name="TestCase.RegisterUserTest"/>
             <class name="TestCase.LoginAutoNG"/>
             <class name="TestCase.ContactUs"/>
+            <class name="TestCase.TestCase7Test"/>
         </classes>
     </test>
 </suite>

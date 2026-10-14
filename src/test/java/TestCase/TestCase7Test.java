@@ -1,36 +1,62 @@
 package TestCase;
 
-import Pages.HomePage;
-import Pages.TestCasesPage7;
+import PageTest.AccountPage;
+
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
 import org.testng.Assert;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Test;
 
 public class TestCase7Test {
 
-        @Test
-        public void verifyTestCasesPage(WebDriver driver) {
+    WebDriver driver;
 
-            HomePage homePage = new HomePage(driver);
-            TestCasesPage7 testCasesPage = new TestCasesPage7(driver);
+    AccountPage.HomePage homePage;
+    AccountPage.TestCasesPage7 testCasesPage;
 
-            // Step 3: Verify Home Page
-            String homeTitle = driver.getTitle();
+    // Step 1 and 2: Launch browser and open website
+    @BeforeMethod
+    public void setUp() {
 
-            Assert.assertEquals(
-                    homeTitle,
-                    "Automation Exercise",
-                    "Home page is not displayed"
-            );
+        driver = new ChromeDriver();
 
-            // Step 4: Click Test Cases button
-            homePage.clickTestCases();
+        driver.manage().window().maximize();
 
-            // Step 5: Verify Test Cases page is displayed
-            Assert.assertTrue(
-                    testCasesPage.isTestCasesPageDisplayed(),
-                    "Test Cases page is not displayed"
-            );
-        }
+        driver.get("https://automationexercise.com");
+
+        // Initialize Page Objects
+        homePage = new AccountPage.HomePage(driver);
+        testCasesPage = new AccountPage.TestCasesPage7(driver);
     }
 
+    @Test
+    public void verifyTestCasesPage() {
+
+        // Step 3: Verify Home Page
+        Assert.assertTrue(
+                driver.getTitle().contains("Automation Exercise"),
+                "Home page is not displayed"
+        );
+
+        // Step 4: Click Test Cases button
+        homePage.clickTestCases();
+
+        // Step 5: Verify Test Cases page
+        Assert.assertTrue(
+                testCasesPage.isTestCasesPageDisplayed(),
+                "Test Cases page is not displayed"
+        );
+    }
+
+    // Close browser after test
+    @AfterMethod
+    public void tearDown() {
+
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+}

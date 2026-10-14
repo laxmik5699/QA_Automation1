@@ -19,10 +19,11 @@ public class EmailUtils {
         //Sender Credentials
         final String senderEmail = "laxmikshah9@gmail.com";
         final String appPassword = "nfocsxyxvmzylgas";
-        final String recipientEmail = "laxmikshah9@gmail.com" ;
+//       final String recipientEmail = "laxmikshah9@gmail.com" ;
+        String recipientEmail = "laxmikshah9@gmail.com,laxmi2056sah@gmail.com,lxme.s56@gmail.com";
+
 
         // SMTP Server Properties
-
         Properties prop = new Properties();  //Creates a Properties object to hold mail server settings.
        prop.put("mail.smtp.host", "smtp.gmail.com");
        prop.put("mail.smtp.port", "587");
@@ -48,8 +49,16 @@ public class EmailUtils {
             message.setFrom(new InternetAddress(senderEmail));
 //            message.setRecipients(Message.RecipientType.TO, InternetAddress.parse("laxmi2056sah@gmail.com"));
 
-            message.setRecipients(Message.RecipientType.TO,InternetAddress.parse("sandhyagyawali14@gmail.com"));
-            message.setRecipients(Message.RecipientType.TO,InternetAddress.parse("laxmi2056sah@gmail.com"));
+            message.setRecipients(
+                    Message.RecipientType.TO,InternetAddress.parse(
+                            "lxme.s56@gmail.com"));
+            message.setRecipients(
+                    Message.RecipientType.TO,InternetAddress.parse(
+                            "laxmi2056sah@gmail.com"));
+            message.setRecipients(
+                    Message.RecipientType.TO,
+                    InternetAddress.parse(recipientEmail)
+            );
             message.setSubject("Test Email From Ebooking QA Automation");
 
             // Email Body Part

@@ -64,7 +64,7 @@ public class ContactUs {
 
         // 7. Upload file
         driver.findElement(By.name("upload_file"))
-                .sendKeys("C:\\Users\\laxmi\\OneDrive\\Desktop\\QA COURSE\\Timer-836189.pdf");
+                .sendKeys("C:\\Users\\laxmi\\OneDrive\\Documents");
 
         // 8. Click Submit
         driver.findElement(By.name("submit")).click();

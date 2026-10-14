@@ -1,8 +1,7 @@
 package TestCase;
 
-import Pages.AccountPage;
-import Pages.HomePage;
-import Pages.LoginPage;
+import PageTest.AccountPage;
+import PageTest.LoginPage;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
@@ -15,7 +14,7 @@ import java.time.Duration;
 public class RegisterUserTest {
         WebDriver driver;
 
-        HomePage homePage;
+        AccountPage.HomePage homePage;
         LoginPage loginPage;
         AccountPage accountPage;
 
@@ -27,7 +26,7 @@ public class RegisterUserTest {
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
             driver.get("https://automationexercise.com/");
 
-            homePage = new HomePage(driver);
+            homePage = new AccountPage.HomePage(driver);
             loginPage = new LoginPage(driver);
             accountPage = new AccountPage(driver);
         }
