@@ -22,11 +22,8 @@ public class TestCase7Test {
     public void setUp() {
 
         driver = new ChromeDriver();
-
         driver.manage().window().maximize();
-
         driver.get("https://automationexercise.com");
-
         // Initialize Page Objects
         homePage = new AccountPage.HomePage(driver);
         testCasesPage = new AccountPage.TestCasesPage7(driver);
